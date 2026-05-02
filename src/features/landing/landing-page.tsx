@@ -5,6 +5,7 @@ import { motion, useInView } from 'framer-motion';
 import {
   LayoutDashboard, MessageSquareText, CalendarDays, ShieldCheck, BarChart3, Globe,
   TrendingDown, TrendingUp, Users, Star, Quote, ArrowRight, ChevronRight,
+  Link2, GraduationCap, BrainCircuit, Layers,
 } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { t, getDirection, type Locale } from '@/lib/i18n';
@@ -153,7 +154,14 @@ function TrustedBySection() {
 }
 
 /* ────────── Features Grid ────────── */
-const featureIcons = [LayoutDashboard, MessageSquareText, CalendarDays, ShieldCheck, BarChart3, Globe];
+const featureIcons = [LayoutDashboard, MessageSquareText, CalendarDays, ShieldCheck, BarChart3, Globe, Link2, GraduationCap];
+const featureColors = [
+  'from-blue-500/20 to-blue-600/10', 'from-purple-500/20 to-purple-600/10',
+  'from-cyan-500/20 to-cyan-600/10', 'from-amber-500/20 to-amber-600/10',
+  'from-emerald-500/20 to-emerald-600/10', 'from-pink-500/20 to-pink-600/10',
+  'from-indigo-500/20 to-indigo-600/10', 'from-orange-500/20 to-orange-600/10',
+];
+const iconColors = ['text-blue-400', 'text-purple-400', 'text-cyan-400', 'text-amber-400', 'text-emerald-400', 'text-pink-400', 'text-indigo-400', 'text-orange-400'];
 const featureKeys = [
   { title: 'landing.feature1Title', desc: 'landing.feature1Desc' },
   { title: 'landing.feature2Title', desc: 'landing.feature2Desc' },
@@ -161,6 +169,8 @@ const featureKeys = [
   { title: 'landing.feature4Title', desc: 'landing.feature4Desc' },
   { title: 'landing.feature5Title', desc: 'landing.feature5Desc' },
   { title: 'landing.feature6Title', desc: 'landing.feature6Desc' },
+  { title: 'landing.feature7Title', desc: 'landing.feature7Desc' },
+  { title: 'landing.feature8Title', desc: 'landing.feature8Desc' },
 ];
 
 function FeaturesSection() {
@@ -174,7 +184,7 @@ function FeaturesSection() {
             <p className="text-muted-foreground max-w-2xl mx-auto">{t(locale, 'landing.featuresSubtitle')}</p>
           </div>
         </FadeIn>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {featureKeys.map((f, i) => {
             const Icon = featureIcons[i];
             return (
@@ -184,8 +194,8 @@ function FeaturesSection() {
                   transition={{ duration: 0.2 }}
                   className="p-6 rounded-2xl glass hover:glow-blue transition-shadow cursor-default h-full"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-blue/20 to-brand-purple/20 flex items-center justify-center mb-4">
-                    <Icon className="h-6 w-6 text-brand-blue-light" />
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${featureColors[i]} flex items-center justify-center mb-4`}>
+                    <Icon className={`h-6 w-6 ${iconColors[i]}`} />
                   </div>
                   <h3 className="text-lg font-semibold mb-2">{t(locale, f.title)}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{t(locale, f.desc)}</p>

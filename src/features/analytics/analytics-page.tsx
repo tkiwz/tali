@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Shield, Sparkles, CheckCircle2, AlertTriangle, TrendingUp } from 'lucide-react';
+import { Shield, Sparkles, CheckCircle2, AlertTriangle, TrendingUp, TrendingDown, Brain, Target, Clock, BookOpen } from 'lucide-react';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar,
@@ -16,12 +16,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 /* ──── Demo Data ──── */
 const courseStatuses = [
-  { code: 'CS340', name: 'Database Systems', status: 'onTrack' as const, grade: 88 },
-  { code: 'CS210', name: 'Data Structures', status: 'onTrack' as const, grade: 82 },
-  { code: 'MATH301', name: 'Linear Algebra', status: 'support' as const, grade: 72 },
-  { code: 'SE301', name: 'Software Engineering', status: 'support' as const, grade: 78 },
-  { code: 'ENG201', name: 'Technical Writing', status: 'onTrack' as const, grade: 91 },
-  { code: 'IS301', name: 'Information Systems', status: 'onTrack' as const, grade: 85 },
+  { code: 'CS340', name: 'Database Systems', nameAr: 'أنظمة قواعد البيانات', status: 'onTrack' as const, grade: 88, attendance: 92, trend: 'up' as const },
+  { code: 'CS210', name: 'Data Structures', nameAr: 'هياكل البيانات', status: 'onTrack' as const, grade: 82, attendance: 88, trend: 'stable' as const },
+  { code: 'MATH301', name: 'Linear Algebra', nameAr: 'الجبر الخطي', status: 'support' as const, grade: 72, attendance: 72, trend: 'down' as const },
+  { code: 'SE301', name: 'Software Engineering', nameAr: 'هندسة البرمجيات', status: 'support' as const, grade: 78, attendance: 80, trend: 'down' as const },
+  { code: 'ENG201', name: 'Technical Writing', nameAr: 'الكتابة التقنية', status: 'onTrack' as const, grade: 91, attendance: 95, trend: 'up' as const },
+  { code: 'IS301', name: 'Information Systems', nameAr: 'أنظمة المعلومات', status: 'onTrack' as const, grade: 85, attendance: 85, trend: 'stable' as const },
 ];
 
 const attendanceTrend = [
@@ -95,6 +95,31 @@ export function AnalyticsPage() {
         <p className="text-sm text-muted-foreground">{t(locale, 'analytics.subtitle')}</p>
       </motion.div>
 
+      {/* AI Prediction Card */}
+      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}>
+        <Card className="glass rounded-2xl p-5 border-gradient glow-blue-strong">
+          <CardHeader className="p-0 pb-4">
+            <CardTitle className="text-base font-semibold flex items-center gap-2">
+              <Brain className="h-4 w-4 text-brand-blue-light" />
+              {t(locale, 'analytics.prediction')}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-0">
+            <p className="text-sm leading-relaxed mb-4">{t(locale, 'analytics.predictionText')}</p>
+            <div className="flex items-center gap-4 flex-wrap">
+              <div className="flex items-center gap-2">
+                <TrendingDown className="h-4 w-4 text-amber-400" />
+                <span className="text-sm">{t(locale, 'analytics.attendanceDropDetected')} MATH301</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="h-4 w-4 text-amber-400" />
+                <span className="text-sm">{t(locale, 'analytics.assignmentDelay')}</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </motion.div>
+
       {/* Two Column: EWS + AI Recommendation */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Early Warning System */}
@@ -107,25 +132,40 @@ export function AnalyticsPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="p-0 space-y-3">
-              {courseStatuses.map((course) => (
-                <div key={course.code} className="flex items-center justify-between p-3 rounded-xl bg-accent/30">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <Badge
-                      variant="secondary"
-                      className={`text-xs shrink-0 ${
-                        course.status === 'onTrack'
-                          ? 'bg-emerald-500/15 text-emerald-400'
-                          : 'bg-amber-500/15 text-amber-400'
-                      }`}
-                    >
-                      {course.status === 'onTrack' ? t(locale, 'analytics.onTrack') : t(locale, 'analytics.supportNeeded')}
-                    </Badge>
-                    <span className="text-sm font-medium truncate">{course.code}</span>
-                    <span className="text-sm text-muted-foreground truncate hidden sm:inline">— {course.name}</span>
+              {courseStatuses.map((course) => {
+                const rtl = locale === 'ar';
+                return (
+                  <div key={course.code} className="flex items-center justify-between p-3 rounded-xl bg-accent/30">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <Badge
+                        variant="secondary"
+                        className={`text-xs shrink-0 ${
+                          course.status === 'onTrack'
+                            ? 'bg-emerald-500/15 text-emerald-400'
+                            : 'bg-amber-500/15 text-amber-400'
+                        }`}
+                      >
+                        {course.status === 'onTrack' ? t(locale, 'analytics.onTrack') : t(locale, 'analytics.supportNeeded')}
+                      </Badge>
+                      <span className="text-sm font-medium truncate">{course.code}</span>
+                      <span className="text-sm text-muted-foreground truncate hidden sm:inline">— {rtl ? course.nameAr : course.name}</span>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <div className="flex items-center gap-1">
+                        <span className="text-sm font-semibold">{course.grade}%</span>
+                        {course.trend === 'up' && <TrendingUp className="h-3 w-3 text-emerald-400" />}
+                        {course.trend === 'down' && <TrendingDown className="h-3 w-3 text-amber-400" />}
+                      </div>
+                      <div className="w-12 h-1.5 rounded-full bg-border/30 overflow-hidden hidden sm:block">
+                        <div
+                          className={`h-full rounded-full ${course.attendance > 85 ? 'bg-emerald-400' : course.attendance > 75 ? 'bg-amber-400' : 'bg-red-400'}`}
+                          style={{ width: `${course.attendance}%` }}
+                        />
+                      </div>
+                    </div>
                   </div>
-                  <span className="text-sm font-semibold">{course.grade}%</span>
-                </div>
-              ))}
+                );
+              })}
 
               {/* Summary */}
               <div className="pt-3 border-t border-border/30">

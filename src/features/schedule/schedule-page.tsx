@@ -2,13 +2,21 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Calendar, X, AlertTriangle, Palette } from 'lucide-react';
+import { Plus, Calendar, X, AlertTriangle, Palette, RotateCcw, Sparkles } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { t, getDirection, type Locale } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 interface ScheduleBlock {
   id: string;
@@ -102,12 +110,21 @@ export function SchedulePage() {
             variant="outline"
             size="sm"
             className="min-h-[44px] rounded-xl border-border/50"
+            onClick={() => setBlocks(defaultBlocks)}
+          >
+            <RotateCcw className="h-4 w-4 me-2" />
+            {t(locale, 'schedule.resetSchedule')}
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            className="min-h-[44px] rounded-xl border-brand-blue/30 text-brand-blue-light hover:bg-brand-blue/10"
             onClick={() => {
               const shuffled = [...defaultBlocks].sort(() => Math.random() - 0.5);
               setBlocks(shuffled);
             }}
           >
-            <Calendar className="h-4 w-4 me-2" />
+            <Sparkles className="h-4 w-4 me-2" />
             {t(locale, 'schedule.autoGenerate')}
           </Button>
           <Button
@@ -152,43 +169,82 @@ export function SchedulePage() {
                 </Button>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <Input
-                  placeholder={t(locale, 'schedule.courseSelect')}
-                  value={newBlock.title}
-                  onChange={(e) => setNewBlock({ ...newBlock, title: e.target.value })}
-                  className="min-h-[44px] rounded-xl"
-                />
-                <Input
-                  type="time"
-                  value={newBlock.startTime}
-                  onChange={(e) => setNewBlock({ ...newBlock, startTime: e.target.value })}
-                  className="min-h-[44px] rounded-xl"
-                />
-                <Input
-                  type="time"
-                  value={newBlock.endTime}
-                  onChange={(e) => setNewBlock({ ...newBlock, endTime: e.target.value })}
-                  className="min-h-[44px] rounded-xl"
-                />
-                <Input
-                  placeholder={t(locale, 'schedule.room')}
-                  value={newBlock.room}
-                  onChange={(e) => setNewBlock({ ...newBlock, room: e.target.value })}
-                  className="min-h-[44px] rounded-xl"
-                />
-                <div className="flex items-center gap-2">
-                  <Palette className="h-4 w-4 text-muted-foreground shrink-0" />
-                  <div className="flex flex-wrap gap-2">
-                    {COLORS.slice(0, 6).map((c) => (
-                      <button
-                        key={c}
-                        onClick={() => setNewBlock({ ...newBlock, color: c })}
-                        className={`w-7 h-7 rounded-full transition-all ${
-                          newBlock.color === c ? 'ring-2 ring-offset-2 ring-offset-background ring-brand-blue scale-110' : 'hover:scale-110'
-                        }`}
-                        style={{ backgroundColor: c }}
-                      />
-                    ))}
+                {/* Course Name */}
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground">{t(locale, 'schedule.courseName')}</Label>
+                  <Input
+                    placeholder={t(locale, 'schedule.courseSelect')}
+                    value={newBlock.title}
+                    onChange={(e) => setNewBlock({ ...newBlock, title: e.target.value })}
+                    className="min-h-[44px] rounded-xl"
+                  />
+                </div>
+                {/* Day Selector */}
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground">{t(locale, 'schedule.dayLabel')}</Label>
+                  <Select
+                    value={newBlock.day}
+                    onValueChange={(val) => setNewBlock({ ...newBlock, day: val })}
+                  >
+                    <SelectTrigger className="min-h-[44px] rounded-xl">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {dayKeys.map((dk) => (
+                        <SelectItem key={dk} value={DAYS_ORDER[dayKeys.indexOf(dk)]}>
+                          {t(locale, `schedule.${dk}`)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                {/* Start Time */}
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground">{t(locale, 'schedule.startTime')}</Label>
+                  <Input
+                    type="time"
+                    value={newBlock.startTime}
+                    onChange={(e) => setNewBlock({ ...newBlock, startTime: e.target.value })}
+                    className="min-h-[44px] rounded-xl"
+                  />
+                </div>
+                {/* End Time */}
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground">{t(locale, 'schedule.endTime')}</Label>
+                  <Input
+                    type="time"
+                    value={newBlock.endTime}
+                    onChange={(e) => setNewBlock({ ...newBlock, endTime: e.target.value })}
+                    className="min-h-[44px] rounded-xl"
+                  />
+                </div>
+                {/* Room */}
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground">{t(locale, 'schedule.room')}</Label>
+                  <Input
+                    placeholder={t(locale, 'schedule.roomPlaceholder')}
+                    value={newBlock.room}
+                    onChange={(e) => setNewBlock({ ...newBlock, room: e.target.value })}
+                    className="min-h-[44px] rounded-xl"
+                  />
+                </div>
+                {/* Color Picker */}
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-muted-foreground">{t(locale, 'schedule.colorLabel')}</Label>
+                  <div className="flex items-center gap-2 min-h-[44px]">
+                    <Palette className="h-4 w-4 text-muted-foreground shrink-0" />
+                    <div className="flex flex-wrap gap-2">
+                      {COLORS.slice(0, 6).map((c) => (
+                        <button
+                          key={c}
+                          onClick={() => setNewBlock({ ...newBlock, color: c })}
+                          className={`w-7 h-7 rounded-full transition-all ${
+                            newBlock.color === c ? 'ring-2 ring-offset-2 ring-offset-background ring-brand-blue scale-110' : 'hover:scale-110'
+                          }`}
+                          style={{ backgroundColor: c }}
+                        />
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
