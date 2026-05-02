@@ -1,53 +1,80 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/lib/db';
 
-export async function POST(request: NextRequest) {
+export async function POST(req: NextRequest) {
   try {
-    const body = await request.json();
-    const { message, history, documents } = body;
+    const body = await req.json();
+    const { message, history, documents, locale } = body;
 
-    if (!message || typeof message !== 'string') {
+    if (!message) {
       return NextResponse.json({ error: 'Message is required' }, { status: 400 });
     }
 
-    // Import AI SDK for backend usage
-    const ZAI = await import('z-ai-web-dev-sdk').then(m => m.default);
+    // Import z-ai-web-dev-sdk
+    const ZAI = await import('z-ai-web-dev-sdk').then((m) => m.default);
     const zai = await ZAI.create();
 
-    // Build context from documents if any
-    let systemPrompt = `You are Taleb+ AI Academic Mentor, a helpful and knowledgeable academic assistant for university students. You help with:
-- Explaining academic concepts clearly
-- Study strategies and tips
-- Course material clarification
-- Assignment guidance (without doing the work for them)
-- Time management advice
+    const systemPrompt = `You are Taleb+ AI Academic Mentor, a knowledgeable and supportive academic assistant designed specifically for university students. Your role is to:
 
-Always be encouraging, professional, and accurate. Use markdown formatting for better readability.
-If the student asks about their specific courses, use the course context provided.`;
+1. Help students understand complex academic concepts in simple, clear language
+2. Provide study strategies, exam preparation tips, and learning techniques
+3. Assist with assignment guidance (without doing the work for them)
+4. Explain course material from various subjects (CS, Math, Engineering, etc.)
+5. Recommend academic resources and learning paths
+6. Help students plan their study schedules effectively
+7. Provide encouragement and motivational support
 
-    if (documents && documents.length > 0) {
-      systemPrompt += `\n\nThe student has uploaded the following documents: ${documents.join(', ')}. Prioritize information from these documents when relevant to the student's questions.`;
-    }
+Important guidelines:
+- Always be encouraging and supportive
+- Use clear examples and analogies
+- Break down complex topics into digestible parts
+- When appropriate, use markdown formatting for better readability
+- If you're unsure about something, be honest and suggest where the student can find accurate information
+- Focus on helping the student learn, not just giving answers
+${locale === 'ar' ? '\n- You MUST respond in Arabic language' : ''}
 
-    const messages = [
+The student you are helping is Turki albalushi, a Computer Science student at University of Technology and Applied Sciences.`;
+
+    // Build conversation messages
+    const messages: Array<{ role: string; content: string }> = [
       { role: 'system', content: systemPrompt },
-      ...(history || []),
-      { role: 'user', content: message },
     ];
 
+    // Add conversation history (last few messages for context)
+    if (history && Array.isArray(history)) {
+      for (const msg of history.slice(-6)) {
+        messages.push({ role: msg.role, content: msg.content });
+      }
+    }
+
+    // Add document context if present
+    if (documents && documents.length > 0) {
+      messages.push({
+        role: 'system',
+        content: `The student has uploaded these documents: ${documents.join(', ')}. Consider these when providing your response.`,
+      });
+    }
+
+    // Add current user message
+    messages.push({ role: 'user', content: message });
+
+    // Call AI
     const completion = await zai.chat.completions.create({
-      messages,
+      model: 'default',
+      messages: messages.map((m) => ({
+        role: m.role as 'system' | 'user' | 'assistant',
+        content: m.content,
+      })),
       temperature: 0.7,
-      max_tokens: 1024,
+      max_tokens: 2048,
     });
 
-    const response = completion.choices?.[0]?.message?.content || 'I apologize, I could not generate a response. Please try again.';
+    const aiContent = completion.choices?.[0]?.message?.content || 'I apologize, but I could not generate a response. Please try again.';
 
-    return NextResponse.json({ response, content: response });
-  } catch (error: unknown) {
+    return NextResponse.json({ response: aiContent });
+  } catch (error) {
     console.error('Chat API error:', error);
     return NextResponse.json(
-      { response: 'I encountered an error processing your request. Please try again.', error: 'Internal server error' },
+      { response: 'I encountered an error processing your request. Please try again.' },
       { status: 500 }
     );
   }

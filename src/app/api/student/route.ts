@@ -8,7 +8,7 @@ export async function GET() {
       include: {
         enrollments: {
           include: { course: true },
-          orderBy: { createdAt: 'asc' },
+          orderBy: { enrolledAt: 'desc' },
         },
       },
     });
@@ -31,8 +31,13 @@ export async function GET() {
         earnedCredits: student.earnedCredits,
         attendance: student.attendance,
       },
-      enrollments: student.enrollments.map(e => ({
+      enrollments: student.enrollments.map((e) => ({
+        id: e.id,
+        grade: e.grade,
+        attendance: e.attendance,
+        status: e.status,
         course: {
+          id: e.course.id,
           code: e.course.code,
           name: e.course.name,
           nameAr: e.course.nameAr,
@@ -40,13 +45,10 @@ export async function GET() {
           instructor: e.course.instructor,
           color: e.course.color,
         },
-        grade: e.grade,
-        attendance: e.attendance,
-        status: e.status,
       })),
     });
   } catch (error) {
     console.error('Student API error:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to fetch student data' }, { status: 500 });
   }
 }

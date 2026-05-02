@@ -1,29 +1,21 @@
 'use client';
 
-import React, { Suspense } from 'react';
+// Taleb+ App Shell - Orchestrates routing and layout
+import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useAppStore } from '@/lib/store';
-import { getDirection, isRTL } from '@/lib/i18n';
-import { Navbar } from './navbar';
-import { Sidebar } from './sidebar';
-import { MobileNav } from './mobile-nav';
-import { FloatingActionButton } from './fab';
-import { DashboardView } from '@/features/dashboard/dashboard-view';
-import { AIChatView } from '@/features/ai-chat/ai-chat-view';
-import { SchedulerView } from '@/features/scheduler/scheduler-view';
-import { AnalyticsView } from '@/features/analytics/analytics-view';
+import { getDirection } from '@/lib/i18n';
+import { LandingPage } from '@/features/landing/landing-page';
+import { LoginPage } from '@/features/auth/login-page';
+import { DashboardPage } from '@/features/dashboard/dashboard-page';
+import { AIChatPage } from '@/features/ai-assistant/ai-chat-page';
+import { SchedulePage } from '@/features/schedule/schedule-page';
+import { AnalyticsPage } from '@/features/analytics/analytics-page';
 import { PrivacyModal } from '@/features/dashboard/privacy-modal';
-
-function ViewLoader() {
-  return (
-    <div className="flex items-center justify-center h-64">
-      <div className="flex flex-col items-center gap-3">
-        <div className="w-8 h-8 border-2 border-indigo/30 border-t-indigo rounded-full animate-spin" />
-        <p className="text-sm text-muted-foreground animate-pulse">Loading...</p>
-      </div>
-    </div>
-  );
-}
+import { AppNavbar } from '@/components/layout/app-navbar';
+import { AppSidebar } from '@/components/layout/app-sidebar';
+import { MobileNav } from '@/components/layout/mobile-nav';
+import { FAB } from '@/components/layout/fab';
 
 const pageVariants = {
   initial: { opacity: 0, y: 12 },
@@ -31,62 +23,89 @@ const pageVariants = {
   exit: { opacity: 0, y: -12 },
 };
 
-const pageTransition = { duration: 0.3, ease: 'easeInOut' };
+const appPages = ['dashboard', 'ai-chat', 'schedule', 'analytics'] as const;
 
-export function AppShell() {
-  const { locale, activeView, privacyConsented } = useAppStore();
-  const dir = getDirection(locale);
-  const rtl = isRTL(locale);
-
-  const renderView = () => {
-    switch (activeView) {
-      case 'dashboard':
-        return <DashboardView />;
-      case 'ai-chat':
-        return <AIChatView />;
-      case 'schedule':
-        return <SchedulerView />;
-      case 'analytics':
-        return <AnalyticsView />;
-      default:
-        return <DashboardView />;
-    }
-  };
-
+function AppLayout({ children }: { children: React.ReactNode }) {
+  const { locale, currentPage } = useAppStore();
+  const rtl = locale === 'ar';
   return (
-    <div dir={dir} className="min-h-screen bg-obsidian-gradient">
-      <Navbar />
-      <Sidebar />
-
-      {/* Main Content */}
-      <main
-        className={`transition-all duration-300 ${
-          rtl ? 'lg:mr-[240px]' : 'lg:ml-[240px]'
-        } pb-20 lg:pb-6`}
-      >
-        <div className="p-4 lg:p-6 max-w-[1400px] mx-auto">
-          <Suspense fallback={<ViewLoader />}>
+    <div dir={getDirection(locale)} className="min-h-screen bg-background">
+      <AppNavbar />
+      <div className="flex">
+        <AppSidebar />
+        <main className={`flex-1 ${rtl ? 'lg:mr-64' : 'lg:ml-64'} pb-20 lg:pb-0`}>
+          <div className="p-4 md:p-6 pt-20 lg:pt-[5.5rem]">
             <AnimatePresence mode="wait">
               <motion.div
-                key={activeView}
+                key={currentPage}
                 variants={pageVariants}
                 initial="initial"
                 animate="animate"
                 exit="exit"
-                transition={pageTransition}
+                transition={{ duration: 0.25, ease: 'easeInOut' }}
               >
-                {renderView()}
+                {children}
               </motion.div>
             </AnimatePresence>
-          </Suspense>
-        </div>
-      </main>
-
+          </div>
+        </main>
+      </div>
       <MobileNav />
-      <FloatingActionButton />
+      <FAB />
+    </div>
+  );
+}
 
-      {/* Privacy Consent Modal */}
+export function AppShell() {
+  const { locale, currentPage, privacyConsented } = useAppStore();
+
+  useEffect(() => {
+    document.documentElement.dir = getDirection(locale);
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  return (
+    <div dir={getDirection(locale)}>
       {!privacyConsented && <PrivacyModal />}
+      
+      {currentPage === 'landing' && (
+        <AnimatePresence mode="wait">
+          <motion.div
+            key="landing"
+            variants={pageVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            transition={{ duration: 0.25 }}
+          >
+            <LandingPage />
+          </motion.div>
+        </AnimatePresence>
+      )}
+
+      {currentPage === 'login' && (
+        <AnimatePresence mode="wait">
+          <motion.div
+            key="login"
+            variants={pageVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            transition={{ duration: 0.25 }}
+          >
+            <LoginPage />
+          </motion.div>
+        </AnimatePresence>
+      )}
+
+      {appPages.includes(currentPage as typeof appPages[number]) && (
+        <AppLayout>
+          {currentPage === 'dashboard' && <DashboardPage />}
+          {currentPage === 'ai-chat' && <AIChatPage />}
+          {currentPage === 'schedule' && <SchedulePage />}
+          {currentPage === 'analytics' && <AnalyticsPage />}
+        </AppLayout>
+      )}
     </div>
   );
 }

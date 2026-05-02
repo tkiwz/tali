@@ -1,30 +1,34 @@
 ---
 Task ID: 1
-Agent: Main Agent
-Task: Build Taleb+ - Next-Gen AI Academic Intelligence Platform
+Agent: Main Agent + full-stack-developer subagent
+Task: Complete rebuild of Taleb+ — AI Academic Intelligence Platform v2
 
 Work Log:
-- Initialized fullstack dev environment with Next.js 16 + App Router
-- Created comprehensive Prisma schema with Student, Course, Enrollment, ChatMessage, UploadedDocument, ScheduleBlock models
-- Pushed schema to SQLite database and seeded with demo data for Turki albalushi (STU-2024-0847)
-- Built complete i18n system with EN/AR translations (120+ keys per language)
-- Implemented RTL support with dynamic direction switching
-- Created Neon-Academic theme with CSS variables: Electric Indigo (#6366F1), Emerald Mint (#10B981), Deep Obsidian (#030712)
-- Built Glassmorphism utilities (glass, glass-light), glow effects, gradient backgrounds
-- Created Zustand store for app state (locale, activeView, sidebar, privacy consent)
-- Built layout components: Navbar with bilingual toggle + user dropdown, Desktop Sidebar, Mobile Bottom Nav, FAB, App Shell
-- Built Dashboard View: KPI cards with animated SVG progress rings (GPA, Attendance, Credits), Recharts AreaChart/BarChart, Bento Box course cards
-- Built AI Chat View: Chat interface with ReactMarkdown rendering, document upload chips, typing indicator, AI integration via z-ai-web-dev-sdk
-- Built Scheduler View: Weekly schedule grid, add block form with color picker, conflict detection, skeleton loaders
-- Built Analytics View: Early Warning System with ethical UI (Support Needed/On Track), RadarChart, LineChart, BarChart, AI recommendation card
-- Built Privacy Consent Modal (Oman PDPL Compliant)
-- Created API routes: /api/chat (AI mentor), /api/student (data), /api/schedule (CRUD)
-- All lint checks passed, dev server compiles successfully
+- Cleared previous build, fresh start with new design system
+- Created comprehensive i18n with 150+ translation keys in EN and AR
+- Built new Neon-Academic design system: Primary Blue #2563EB, Deep Purple #7C3AED, Cyan Accent #06B6D4
+- Google Fonts integration: Space Grotesk + DM Sans (EN), Tajawal + Noto Sans Arabic (AR) with dynamic RTL switching
+- Generated professional AI logo (taleb-logo.png) using z-ai-generate
+- Built complete page routing: Landing → Login → Dashboard/AI Chat/Schedule/Analytics
+- Built Landing Navbar with logo, nav links, language toggle, Login/Get Started CTAs, mobile Sheet drawer
+- Built App Navbar with centered tab menu bar, user avatar dropdown (Turki albalushi, Sign Out), RTL support
+- Built Desktop Sidebar with collapse/expand, nav items, user mini card
+- Built Mobile Bottom Navigation with 4 tabs + Floating Action Button for AI
+- Built Landing Page: Hero with gradient text + floating blobs, Trusted By universities bar, 6 Features grid, KPI counter stats (25%/40%/35%/4.8), 3 Testimonials, CTA gradient section, Footer
+- Built Login Page: centered glass card, email/password, remember me, gradient Sign In button
+- Built Dashboard: welcome header, 3 KPI cards with SVG progress rings, weekly schedule preview, AI insights panel, assignments list, notifications, GPA AreaChart, Course BarChart, 6 course cards with status badges
+- Built AI Chat: ChatGPT-style UI, ReactMarkdown rendering, typing indicator, file upload chips, suggestion buttons, demo backpropagation conversation, z-ai-web-dev-sdk backend
+- Built Schedule Builder: 5-day weekly grid, add class form with color picker, time conflict detection, delete on hover
+- Built Analytics: EWS Support Center with ethical language, AI recommendation card, Attendance LineChart, Performance RadarChart, Grade Distribution BarChart
+- Built Privacy Consent Modal (Oman PDPL compliant)
+- Created API routes: /api/chat, /api/student, /api/schedule
+- Fixed all RTL issues: sidebar positioning, icon margins, chat bubble alignment, dropdown alignment
+- All ESLint checks passed, dev server compiles successfully
 
 Stage Summary:
-- Complete Taleb+ MVP built with 15+ component files
-- Full bilingual EN/AR support with automatic RTL mirroring
-- Neon-Academic "Kinetic Glass" design system with dark/light themes
-- All 4 core views functional: Dashboard, AI Chat, Schedule, Analytics
-- Database seeded with realistic demo data for university pilot presentation
-- Production-grade code with TypeScript, Framer Motion animations, skeleton loaders
+- Complete Taleb+ v2 MVP: 17 new/updated source files, 2700+ lines of production code
+- Professional startup-quality landing page with animations
+- Full bilingual EN/AR with 150+ translation keys and automatic RTL mirroring
+- 5 distinct pages with smooth Framer Motion transitions
+- Mobile-first responsive design with bottom nav, FAB, sheet drawers
+- All user requirements met: menu bar navigation, user dropdown with logout, logo branding
