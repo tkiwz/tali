@@ -243,6 +243,9 @@
 .glow-blue-strong {
   box-shadow: 0 0 32px rgba(37, 99, 235, 0.25), 0 0 80px rgba(37, 99, 235, 0.1);
 }
+.glow-red-live {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.2), 0 0 60px rgba(239, 68, 68, 0.08);
+}
 
 /* ===== GRADIENT BACKGROUNDS ===== */
 .bg-hero-gradient {

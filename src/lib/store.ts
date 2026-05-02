@@ -2,7 +2,27 @@ import { create } from 'zustand';
 
 export type Locale = 'en' | 'ar';
 
-export type PageId = 'landing' | 'login' | 'dashboard' | 'ai-chat' | 'schedule' | 'analytics';
+export type PageId =
+  | 'landing'
+  | 'login'
+  // Core
+  | 'dashboard'
+  | 'ai-chat'
+  | 'schedule'
+  | 'analytics'
+  // Academic
+  | 'courses-plan'
+  | 'grades'
+  | 'assignments'
+  | 'exams'
+  // Campus
+  | 'lectures'
+  | 'library'
+  | 'interaction'
+  // Personal
+  | 'motivation'
+  | 'payments'
+  | 'settings';
 
 interface AppState {
   locale: Locale;

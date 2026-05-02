@@ -11,6 +11,15 @@ import { DashboardPage } from '@/features/dashboard/dashboard-page';
 import { AIChatPage } from '@/features/ai-assistant/ai-chat-page';
 import { SchedulePage } from '@/features/schedule/schedule-page';
 import { AnalyticsPage } from '@/features/analytics/analytics-page';
+import { AssignmentsPage } from '@/features/assignments/assignments-page';
+import { ExamsPage } from '@/features/exams/exams-page';
+import { GradesPage } from '@/features/grades/grades-page';
+import { LecturesPage } from '@/features/lectures/lectures-page';
+import { CoursesPlanPage } from '@/features/courses-plan/courses-plan-page';
+import { LibraryPage } from '@/features/library/library-page';
+import { InteractionPage } from '@/features/interaction/interaction-page';
+import { MotivationPage } from '@/features/motivation/motivation-page';
+import { PaymentsPage } from '@/features/payments/payments-page';
 import { PrivacyModal } from '@/features/dashboard/privacy-modal';
 import { AppNavbar } from '@/components/layout/app-navbar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
@@ -23,7 +32,11 @@ const pageVariants = {
   exit: { opacity: 0, y: -12 },
 };
 
-const appPages = ['dashboard', 'ai-chat', 'schedule', 'analytics'] as const;
+const appPages = [
+  'dashboard', 'ai-chat', 'schedule', 'analytics',
+  'courses-plan', 'grades', 'assignments', 'exams',
+  'lectures', 'library', 'interaction', 'motivation', 'payments',
+] as const;
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   const { locale, currentPage } = useAppStore();
@@ -67,7 +80,7 @@ export function AppShell() {
   return (
     <div dir={getDirection(locale)}>
       {!privacyConsented && <PrivacyModal />}
-      
+
       {currentPage === 'landing' && (
         <AnimatePresence mode="wait">
           <motion.div
@@ -104,6 +117,15 @@ export function AppShell() {
           {currentPage === 'ai-chat' && <AIChatPage />}
           {currentPage === 'schedule' && <SchedulePage />}
           {currentPage === 'analytics' && <AnalyticsPage />}
+          {currentPage === 'courses-plan' && <CoursesPlanPage />}
+          {currentPage === 'grades' && <GradesPage />}
+          {currentPage === 'assignments' && <AssignmentsPage />}
+          {currentPage === 'exams' && <ExamsPage />}
+          {currentPage === 'lectures' && <LecturesPage />}
+          {currentPage === 'library' && <LibraryPage />}
+          {currentPage === 'interaction' && <InteractionPage />}
+          {currentPage === 'motivation' && <MotivationPage />}
+          {currentPage === 'payments' && <PaymentsPage />}
         </AppLayout>
       )}
     </div>

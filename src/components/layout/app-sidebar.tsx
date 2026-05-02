@@ -1,18 +1,57 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { LayoutDashboard, MessageSquareText, CalendarDays, BarChart3, ChevronsLeft, ChevronsRight } from 'lucide-react';
+import {
+  LayoutDashboard, MessageSquareText, CalendarDays, BarChart3, ChevronsLeft, ChevronsRight,
+  BookOpen, GraduationCap, ClipboardList, FileText, Video, Library, Users, Trophy, CreditCard,
+  Settings,
+} from 'lucide-react';
 import { useAppStore, type PageId } from '@/lib/store';
 import { t, getDirection, isRTL } from '@/lib/i18n';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import type { Locale } from '@/lib/i18n';
 
-const navItems: { key: string; page: PageId; icon: React.ElementType }[] = [
-  { key: 'nav.dashboard', page: 'dashboard', icon: LayoutDashboard },
-  { key: 'nav.aiMentor', page: 'ai-chat', icon: MessageSquareText },
-  { key: 'nav.schedule', page: 'schedule', icon: CalendarDays },
-  { key: 'nav.analytics', page: 'analytics', icon: BarChart3 },
+interface NavGroup {
+  label: string;
+  items: { key: string; page: PageId; icon: React.ElementType }[];
+}
+
+const navGroups: NavGroup[] = [
+  {
+    label: 'nav.core',
+    items: [
+      { key: 'nav.dashboard', page: 'dashboard', icon: LayoutDashboard },
+      { key: 'nav.aiMentor', page: 'ai-chat', icon: MessageSquareText },
+      { key: 'nav.schedule', page: 'schedule', icon: CalendarDays },
+      { key: 'nav.analytics', page: 'analytics', icon: BarChart3 },
+    ],
+  },
+  {
+    label: 'nav.academic',
+    items: [
+      { key: 'nav.courses', page: 'courses-plan', icon: BookOpen },
+      { key: 'nav.grades', page: 'grades', icon: GraduationCap },
+      { key: 'nav.assignments', page: 'assignments', icon: ClipboardList },
+      { key: 'nav.exams', page: 'exams', icon: FileText },
+    ],
+  },
+  {
+    label: 'nav.campus',
+    items: [
+      { key: 'nav.lectures', page: 'lectures', icon: Video },
+      { key: 'nav.library', page: 'library', icon: Library },
+      { key: 'nav.interaction', page: 'interaction', icon: Users },
+    ],
+  },
+  {
+    label: 'nav.personal',
+    items: [
+      { key: 'nav.motivation', page: 'motivation', icon: Trophy },
+      { key: 'nav.payments', page: 'payments', icon: CreditCard },
+      { key: 'nav.settings', page: 'settings', icon: Settings },
+    ],
+  },
 ];
 
 export function AppSidebar() {
@@ -49,29 +88,40 @@ export function AppSidebar() {
         </Button>
       </div>
 
-      {/* Nav items */}
-      <nav className="flex-1 px-3 py-4 flex flex-col gap-1">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = currentPage === item.page;
-          return (
-            <button
-              key={item.page}
-              onClick={() => setCurrentPage(item.page)}
-              className={`flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-all min-h-[44px] ${
-                sidebarOpen ? '' : 'justify-center'
-              } ${
-                isActive
-                  ? 'bg-brand-blue/15 text-brand-blue-light shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-accent'
-              }`}
-              title={t(locale, item.key)}
-            >
-              <Icon className="h-5 w-5 shrink-0" />
-              {sidebarOpen && <span className="whitespace-nowrap">{t(locale, item.key)}</span>}
-            </button>
-          );
-        })}
+      {/* Nav groups */}
+      <nav className="flex-1 px-3 py-4 overflow-y-auto custom-scrollbar space-y-5">
+        {navGroups.map((group) => (
+          <div key={group.label}>
+            {sidebarOpen && (
+              <p className="text-[10px] uppercase tracking-wider text-muted-foreground/60 font-semibold px-3 mb-2">
+                {t(locale, group.label)}
+              </p>
+            )}
+            <div className="flex flex-col gap-1">
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const isActive = currentPage === item.page;
+                return (
+                  <button
+                    key={item.page}
+                    onClick={() => setCurrentPage(item.page)}
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all min-h-[40px] ${
+                      sidebarOpen ? '' : 'justify-center'
+                    } ${
+                      isActive
+                        ? 'bg-brand-blue/15 text-brand-blue-light shadow-sm'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-accent'
+                    }`}
+                    title={t(locale, item.key)}
+                  >
+                    <Icon className="h-4.5 w-4.5 shrink-0" />
+                    {sidebarOpen && <span className="whitespace-nowrap text-[13px]">{t(locale, item.key)}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
 
       {/* Bottom user card */}

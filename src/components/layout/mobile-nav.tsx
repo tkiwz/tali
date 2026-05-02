@@ -1,15 +1,18 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { LayoutDashboard, MessageSquareText, CalendarDays, BarChart3 } from 'lucide-react';
+import {
+  LayoutDashboard, MessageSquareText, CalendarDays, BarChart3,
+  BookOpen, MoreHorizontal,
+} from 'lucide-react';
 import { useAppStore, type PageId } from '@/lib/store';
 import { t, getDirection } from '@/lib/i18n';
 
 const tabs: { key: string; page: PageId; icon: React.ElementType }[] = [
   { key: 'mobile.home', page: 'dashboard', icon: LayoutDashboard },
-  { key: 'mobile.ai', page: 'ai-chat', icon: MessageSquareText },
-  { key: 'mobile.schedule', page: 'schedule', icon: CalendarDays },
-  { key: 'mobile.stats', page: 'analytics', icon: BarChart3 },
+  { key: 'nav.aiMentor', page: 'ai-chat', icon: MessageSquareText },
+  { key: 'nav.courses', page: 'courses-plan', icon: BookOpen },
+  { key: 'mobile.more', page: 'analytics', icon: MoreHorizontal },
 ];
 
 export function MobileNav() {
@@ -28,14 +31,14 @@ export function MobileNav() {
             <button
               key={tab.page}
               onClick={() => setCurrentPage(tab.page)}
-              className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] min-w-[44px] rounded-xl transition-all ${
+              className={`flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] rounded-xl transition-all ${
                 isActive
                   ? 'text-brand-blue-light'
                   : 'text-muted-foreground'
               }`}
             >
               <motion.div
-                animate={{ scale: isActive ? 1.1 : 1 }}
+                animate={{ scale: isActive ? 1.15 : 1 }}
                 transition={{ duration: 0.2 }}
               >
                 <Icon className="h-5 w-5" />

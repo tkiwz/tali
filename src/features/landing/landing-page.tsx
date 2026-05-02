@@ -5,7 +5,7 @@ import { motion, useInView } from 'framer-motion';
 import {
   LayoutDashboard, MessageSquareText, CalendarDays, ShieldCheck, BarChart3, Globe,
   TrendingDown, TrendingUp, Users, Star, Quote, ArrowRight, ChevronRight,
-  Link2, GraduationCap, BrainCircuit, Layers,
+  Link2, GraduationCap, ClipboardList, FileText, Video, Library, Trophy, CreditCard, UserCircle,
 } from 'lucide-react';
 import { useAppStore } from '@/lib/store';
 import { t, getDirection, type Locale } from '@/lib/i18n';
@@ -154,14 +154,26 @@ function TrustedBySection() {
 }
 
 /* ────────── Features Grid ────────── */
-const featureIcons = [LayoutDashboard, MessageSquareText, CalendarDays, ShieldCheck, BarChart3, Globe, Link2, GraduationCap];
+const featureIcons = [
+  LayoutDashboard, MessageSquareText, CalendarDays, ShieldCheck,
+  ClipboardList, FileText, BarChart3, Globe,
+  Video, Library, Users, Trophy, CreditCard, Link2, GraduationCap,
+];
 const featureColors = [
   'from-blue-500/20 to-blue-600/10', 'from-purple-500/20 to-purple-600/10',
   'from-cyan-500/20 to-cyan-600/10', 'from-amber-500/20 to-amber-600/10',
-  'from-emerald-500/20 to-emerald-600/10', 'from-pink-500/20 to-pink-600/10',
-  'from-indigo-500/20 to-indigo-600/10', 'from-orange-500/20 to-orange-600/10',
+  'from-emerald-500/20 to-emerald-600/10', 'from-rose-500/20 to-rose-600/10',
+  'from-indigo-500/20 to-indigo-600/10', 'from-pink-500/20 to-pink-600/10',
+  'from-red-500/20 to-red-600/10', 'from-teal-500/20 to-teal-600/10',
+  'from-violet-500/20 to-violet-600/10', 'from-yellow-500/20 to-yellow-600/10',
+  'from-orange-500/20 to-orange-600/10', 'from-sky-500/20 to-sky-600/10',
 ];
-const iconColors = ['text-blue-400', 'text-purple-400', 'text-cyan-400', 'text-amber-400', 'text-emerald-400', 'text-pink-400', 'text-indigo-400', 'text-orange-400'];
+const iconColors = [
+  'text-blue-400', 'text-purple-400', 'text-cyan-400', 'text-amber-400',
+  'text-emerald-400', 'text-rose-400', 'text-indigo-400', 'text-pink-400',
+  'text-red-400', 'text-teal-400', 'text-violet-400', 'text-yellow-400',
+  'text-orange-400', 'text-sky-400',
+];
 const featureKeys = [
   { title: 'landing.feature1Title', desc: 'landing.feature1Desc' },
   { title: 'landing.feature2Title', desc: 'landing.feature2Desc' },
@@ -171,6 +183,11 @@ const featureKeys = [
   { title: 'landing.feature6Title', desc: 'landing.feature6Desc' },
   { title: 'landing.feature7Title', desc: 'landing.feature7Desc' },
   { title: 'landing.feature8Title', desc: 'landing.feature8Desc' },
+  { title: 'landing.feature9Title', desc: 'landing.feature9Desc' },
+  { title: 'landing.feature10Title', desc: 'landing.feature10Desc' },
+  { title: 'landing.feature11Title', desc: 'landing.feature11Desc' },
+  { title: 'landing.feature12Title', desc: 'landing.feature12Desc' },
+  { title: 'landing.feature13Title', desc: 'landing.feature13Desc' },
 ];
 
 function FeaturesSection() {
@@ -184,7 +201,7 @@ function FeaturesSection() {
             <p className="text-muted-foreground max-w-2xl mx-auto">{t(locale, 'landing.featuresSubtitle')}</p>
           </div>
         </FadeIn>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {featureKeys.map((f, i) => {
             const Icon = featureIcons[i];
             return (
