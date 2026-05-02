@@ -22,6 +22,7 @@ export type PageId =
   // System
   | 'integration'
   | 'notifications'
+  | 'reports'
   // Personal
   | 'motivation'
   | 'payments'
