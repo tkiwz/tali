@@ -26,7 +26,13 @@ export type PageId =
   // Personal
   | 'motivation'
   | 'payments'
-  | 'settings';
+  | 'settings'
+  // Info pages
+  | 'about'
+  | 'contact'
+  | 'support'
+  | 'privacy'
+  | 'terms';
 
 interface AppState {
   locale: Locale;

@@ -3,10 +3,15 @@
 // Taleb+ App Shell - Orchestrates routing and layout
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useAppStore } from '@/lib/store';
+import { useAppStore, type PageId } from '@/lib/store';
 import { getDirection } from '@/lib/i18n';
 import { LandingPage } from '@/features/landing/landing-page';
 import { LoginPage } from '@/features/auth/login-page';
+import { AboutPage } from '@/features/info/about-page';
+import { ContactPage } from '@/features/info/contact-page';
+import { SupportPage } from '@/features/info/support-page';
+import { PrivacyPage } from '@/features/info/privacy-page';
+import { TermsPage } from '@/features/info/terms-page';
 import { DashboardPage } from '@/features/dashboard/dashboard-page';
 import { AIChatPage } from '@/features/ai-assistant/ai-chat-page';
 import { SchedulePage } from '@/features/schedule/schedule-page';
@@ -41,6 +46,8 @@ const appPages = [
   'courses-plan', 'grades', 'assignments', 'exams',
   'lectures', 'library', 'interaction', 'integration', 'notifications', 'reports', 'motivation', 'payments', 'settings',
 ] as const;
+
+const infoPages = ['about', 'contact', 'support', 'privacy', 'terms'] as PageId[];
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   const { locale, currentPage } = useAppStore();
@@ -81,6 +88,8 @@ export function AppShell() {
     document.documentElement.lang = locale;
   }, [locale]);
 
+  const isInfoPage = infoPages.includes(currentPage);
+
   return (
     <div dir={getDirection(locale)}>
       {!privacyConsented && <PrivacyModal />}
@@ -115,7 +124,47 @@ export function AppShell() {
         </AnimatePresence>
       )}
 
-      {appPages.includes(currentPage as typeof appPages[number]) && (
+      {currentPage === 'about' && (
+        <AnimatePresence mode="wait">
+          <motion.div key="about" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.25 }}>
+            <AboutPage />
+          </motion.div>
+        </AnimatePresence>
+      )}
+
+      {currentPage === 'contact' && (
+        <AnimatePresence mode="wait">
+          <motion.div key="contact" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.25 }}>
+            <ContactPage />
+          </motion.div>
+        </AnimatePresence>
+      )}
+
+      {currentPage === 'support' && (
+        <AnimatePresence mode="wait">
+          <motion.div key="support" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.25 }}>
+            <SupportPage />
+          </motion.div>
+        </AnimatePresence>
+      )}
+
+      {currentPage === 'privacy' && (
+        <AnimatePresence mode="wait">
+          <motion.div key="privacy" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.25 }}>
+            <PrivacyPage />
+          </motion.div>
+        </AnimatePresence>
+      )}
+
+      {currentPage === 'terms' && (
+        <AnimatePresence mode="wait">
+          <motion.div key="terms" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={{ duration: 0.25 }}>
+            <TermsPage />
+          </motion.div>
+        </AnimatePresence>
+      )}
+
+      {!isInfoPage && appPages.includes(currentPage as typeof appPages[number]) && (
         <AppLayout>
           {currentPage === 'dashboard' && <DashboardPage />}
           {currentPage === 'ai-chat' && <AIChatPage />}

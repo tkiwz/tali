@@ -7,7 +7,7 @@ import {
   TrendingDown, TrendingUp, Users, Star, Quote, ArrowRight, ChevronRight,
   Link2, GraduationCap, ClipboardList, FileText, Video, Library, Trophy, CreditCard, UserCircle,
 } from 'lucide-react';
-import { useAppStore } from '@/lib/store';
+import { useAppStore, type PageId } from '@/lib/store';
 import { t, getDirection, type Locale } from '@/lib/i18n';
 import { Button } from '@/components/ui/button';
 import { LandingNavbar } from '@/components/layout/landing-navbar';
@@ -337,6 +337,26 @@ function CTASection() {
   );
 }
 
+/* ────────── Footer Link Handler ────────── */
+const pageMap: Record<string, PageId> = {
+  'nav.dashboard': 'login',
+  'nav.aiMentor': 'login',
+  'nav.schedule': 'login',
+  'nav.analytics': 'login',
+  'nav.about': 'about',
+  'nav.contact': 'contact',
+  'nav.features': 'landing',
+  'nav.pricing': 'landing',
+  'landing.footerPrivacy': 'privacy',
+  'landing.footerTerms': 'terms',
+  'landing.footerSupport': 'support',
+};
+
+function handleNavClick(key: string) {
+  const target = pageMap[key];
+  if (target) useAppStore.getState().setCurrentPage(target);
+}
+
 /* ────────── Footer ────────── */
 function FooterSection() {
   const { locale } = useAppStore();
@@ -351,7 +371,7 @@ function FooterSection() {
     },
     {
       title: 'landing.footerSupport',
-      links: ['nav.features', 'nav.pricing'],
+      links: ['landing.footerSupport'],
     },
     {
       title: 'landing.footerLegal',
@@ -364,9 +384,9 @@ function FooterSection() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
           {/* Brand column */}
           <div className="col-span-2 md:col-span-1">
-            <div className="logo-container mb-4">
-              <img src="/taleb-logo.png" alt="Taleb+" className="h-8 w-auto" />
-              <span className="logo-text text-gradient">Taleb+</span>
+            <div className="flex items-center gap-2 mb-4">
+              <img src="/team/infronx-logo.png" alt="Infronx Team" className="h-8 w-auto" />
+              <span className="logo-text text-gradient font-bold">Infronx Team</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">{t(locale, 'landing.footerDesc')}</p>
           </div>
@@ -376,7 +396,10 @@ function FooterSection() {
               <ul className="space-y-2">
                 {col.links.map((key, j) => (
                   <li key={j}>
-                    <span className="text-sm text-muted-foreground hover:text-foreground cursor-pointer transition-colors">
+                    <span
+                      className="text-sm text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+                      onClick={() => handleNavClick(key)}
+                    >
                       {t(locale, key)}
                     </span>
                   </li>
@@ -387,7 +410,7 @@ function FooterSection() {
         </div>
         <div className="border-t border-border/30 pt-6 text-center">
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Taleb+. {t(locale, 'landing.copyright')}
+            © 2025 Taleb+ by Infronx Team — Innovation Division, Sultan Qaboos Academy for Police Sciences
           </p>
         </div>
       </div>
