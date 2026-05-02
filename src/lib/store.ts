@@ -19,6 +19,8 @@ export type PageId =
   | 'lectures'
   | 'library'
   | 'interaction'
+  // System
+  | 'integration'
   // Personal
   | 'motivation'
   | 'payments'

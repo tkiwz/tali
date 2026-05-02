@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import {
   LayoutDashboard, MessageSquareText, CalendarDays, BarChart3, ChevronsLeft, ChevronsRight,
   BookOpen, GraduationCap, ClipboardList, FileText, Video, Library, Users, Trophy, CreditCard,
-  Settings,
+  Settings, Network,
 } from 'lucide-react';
 import { useAppStore, type PageId } from '@/lib/store';
 import { t, getDirection, isRTL } from '@/lib/i18n';
@@ -42,6 +42,12 @@ const navGroups: NavGroup[] = [
       { key: 'nav.lectures', page: 'lectures', icon: Video },
       { key: 'nav.library', page: 'library', icon: Library },
       { key: 'nav.interaction', page: 'interaction', icon: Users },
+    ],
+  },
+  {
+    label: 'nav.system',
+    items: [
+      { key: 'nav.integration', page: 'integration', icon: Network },
     ],
   },
   {

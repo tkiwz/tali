@@ -20,6 +20,7 @@ import { LibraryPage } from '@/features/library/library-page';
 import { InteractionPage } from '@/features/interaction/interaction-page';
 import { MotivationPage } from '@/features/motivation/motivation-page';
 import { PaymentsPage } from '@/features/payments/payments-page';
+import { IntegrationPage } from '@/features/integration/integration-page';
 import { PrivacyModal } from '@/features/dashboard/privacy-modal';
 import { AppNavbar } from '@/components/layout/app-navbar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
@@ -35,7 +36,7 @@ const pageVariants = {
 const appPages = [
   'dashboard', 'ai-chat', 'schedule', 'analytics',
   'courses-plan', 'grades', 'assignments', 'exams',
-  'lectures', 'library', 'interaction', 'motivation', 'payments',
+  'lectures', 'library', 'interaction', 'integration', 'motivation', 'payments',
 ] as const;
 
 function AppLayout({ children }: { children: React.ReactNode }) {
@@ -124,6 +125,7 @@ export function AppShell() {
           {currentPage === 'lectures' && <LecturesPage />}
           {currentPage === 'library' && <LibraryPage />}
           {currentPage === 'interaction' && <InteractionPage />}
+          {currentPage === 'integration' && <IntegrationPage />}
           {currentPage === 'motivation' && <MotivationPage />}
           {currentPage === 'payments' && <PaymentsPage />}
         </AppLayout>

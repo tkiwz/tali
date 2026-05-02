@@ -69,9 +69,11 @@
     "interaction": "Student Interaction",
     "motivation": "Achievements",
     "payments": "Payments",
+    "integration": "Integration Layer",
     "core": "Core",
     "academic": "Academic",
     "campus": "Campus",
+    "system": "System",
     "personal": "Personal"
   },
   "landing": {
