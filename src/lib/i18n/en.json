@@ -1,0 +1,134 @@
+{
+  "app": {
+    "name": "Taleb+",
+    "tagline": "AI Academic Intelligence Platform",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "search": "Search...",
+    "noData": "No data available",
+    "comingSoon": "Coming Soon"
+  },
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "aiMentor": "AI Mentor",
+    "schedule": "Schedule",
+    "analytics": "Analytics",
+    "settings": "Settings",
+    "profile": "Profile",
+    "logout": "Logout",
+    "universitySettings": "University Settings"
+  },
+  "dashboard": {
+    "welcome": "Welcome back",
+    "gpa": "GPA",
+    "attendance": "Attendance",
+    "creditProgress": "Credit Progress",
+    "earned": "Earned",
+    "of": "of",
+    "credits": "credits",
+    "currentCourses": "Current Courses",
+    "recentActivity": "Recent Activity",
+    "upcomingClasses": "Upcoming Classes",
+    "overallPerformance": "Overall Performance",
+    "semesterGPA": "Semester GPA Trend",
+    "coursePerformance": "Course Performance",
+    "activeCourses": "active courses",
+    "thisSemester": "This Semester"
+  },
+  "aiChat": {
+    "title": "AI Academic Mentor",
+    "subtitle": "Ask me anything about your courses, assignments, or study strategies",
+    "placeholder": "Ask about your courses, assignments, or study strategies...",
+    "send": "Send",
+    "upload": "Upload Document",
+    "uploadHint": "Upload syllabus, lecture notes, or PDFs for AI analysis",
+    "newChat": "New Chat",
+    "thinking": "Thinking...",
+    "documents": "Documents",
+    "noDocuments": "No documents uploaded yet",
+    "uploadSuccess": "Document uploaded successfully",
+    "greeting": "Hello Turki! I'm your AI Academic Mentor. I can help you with your coursework, explain concepts, and suggest study strategies. How can I assist you today?"
+  },
+  "schedule": {
+    "title": "Smart Schedule",
+    "subtitle": "Manage your weekly class schedule",
+    "addBlock": "Add Block",
+    "conflictWarning": "Time Conflict Detected",
+    "noClasses": "No classes scheduled for this day",
+    "sunday": "Sunday",
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "empty": "Your schedule is empty. Add your first class block!"
+  },
+  "analytics": {
+    "title": "Academic Analytics",
+    "subtitle": "Track your academic performance and get insights",
+    "earlyWarning": "Academic Support",
+    "earlyWarningDesc": "Personalized support recommendations based on your performance",
+    "gradeDistribution": "Grade Distribution",
+    "attendanceTrend": "Attendance Trend",
+    "supportNeeded": "Support Needed",
+    "onTrack": "On Track",
+    "goodProgress": "Good Progress",
+    "courseAnalysis": "Course Analysis",
+    "recommendation": "AI Recommendation",
+    "recommendationText": "Based on your current performance, focus on improving attendance in Software Engineering and seek tutoring for Linear Algebra to maintain a strong GPA trajectory.",
+    "riskLevel": "Support Level",
+    "noRisk": "Excellent - No support needed",
+    "lowRisk": "Minor - Monitor attendance",
+    "mediumRisk": "Moderate - Consider tutoring",
+    "highRisk": "Significant - Immediate action recommended"
+  },
+  "account": {
+    "profile": "Profile",
+    "universitySettings": "University Settings",
+    "logout": "Logout",
+    "logoutConfirm": "Are you sure you want to logout?",
+    "studentId": "Student ID",
+    "major": "Major",
+    "university": "University",
+    "email": "Email"
+  },
+  "privacy": {
+    "title": "Privacy Consent",
+    "description": "We value your privacy. Taleb+ collects minimal data necessary to provide academic support services.",
+    "dataCollected": "Data We Collect",
+    "dataItems": {
+      "academic": "Academic performance data (GPA, grades, attendance)",
+      "schedules": "Class schedules and course enrollments",
+      "chatHistory": "AI conversation history for mentoring purposes",
+      "documents": "Uploaded academic documents (processed locally)"
+    },
+    "dataUsage": "How We Use Your Data",
+    "usageItems": {
+      "personalize": "Personalize your academic dashboard",
+      "aiMentoring": "Power the AI academic mentor feature",
+      "earlyWarning": "Generate early warning insights",
+      "improve": "Improve platform features and recommendations"
+    },
+    "rights": "Your Rights",
+    "rightsItems": {
+      "access": "Access your personal data at any time",
+      "delete": "Request deletion of your data",
+      "export": "Export your academic data",
+      "withdraw": "Withdraw consent at any time"
+    },
+    "compliance": "This platform complies with Oman's Personal Data Protection Law (PDPL).",
+    "accept": "I Accept & Continue",
+    "decline": "Decline"
+  },
+  "mobile": {
+    "home": "Home",
+    "ai": "AI",
+    "schedule": "Schedule",
+    "stats": "Stats"
+  }
+}

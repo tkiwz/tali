@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Student {
+  id            String   @id @default(cuid())
+  name          String
+  nameAr        String
+  email         String   @unique
+  studentId     String   @unique
+  avatarUrl     String?
+  university    String
+  major         String
+  gpa           Float    @default(0.0)
+  totalCredits  Int      @default(0)
+  earnedCredits Int      @default(0)
+  attendance    Float    @default(0.0)
+  locale        String   @default("en")
+  privacyConsent Boolean @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  enrollments    Enrollment[]
+  chatMessages   ChatMessage[]
+  uploadedDocs   UploadedDocument[]
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  code        String
+  name        String
+  nameAr      String
+  credits     Int
+  instructor  String
+  scheduleDay String
+  scheduleTime String
+  room        String
+  color       String   @default("#6366F1")
+  createdAt   DateTime @default(now())
+
+  enrollments Enrollment[]
+}
+
+model Enrollment {
+  id         String   @id @default(cuid())
+  studentId  String
+  courseId   String
+  grade      Float?
+  attendance Float    @default(100.0)
+  status     String   @default("active")
+  enrolledAt DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course  Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, courseId])
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  studentId String
+  role      String
+  content   String
+  documents String?
+  createdAt DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model UploadedDocument {
+  id        String   @id @default(cuid())
+  studentId String
+  fileName  String
+  fileType  String
+  fileSize  Int
+  content   String?
+  createdAt DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model ScheduleBlock {
+  id        String   @id @default(cuid())
+  studentId String
+  courseId  String?
+  title     String
+  day       String
+  startTime String
+  endTime   String
+  room      String?
+  color     String   @default("#6366F1")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
