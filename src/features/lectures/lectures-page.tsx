@@ -25,7 +25,6 @@ import {
   Activity,
   Flame,
   SmilePlus,
-  Frown,
   HelpCircle,
   ChevronDown,
   ChevronUp,

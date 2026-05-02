@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  MessageSquare, Users, Send, Plus, Circle, Search,
+  MessageSquare, Users, Plus, Circle, Search,
   ChevronRight, UserPlus, LogOut, MessageCircle, HelpCircle,
   ChevronUp, ChevronDown, CheckCircle2, Pin, AlertTriangle,
   Link2, CheckCheck, Tag, FileText, BookmarkPlus, MoreHorizontal,
