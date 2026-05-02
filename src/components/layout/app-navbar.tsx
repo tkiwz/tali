@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import {
   Globe, Menu, LogOut, User, Settings,
   LayoutDashboard, MessageSquareText, CalendarDays, BarChart3,
-  BookOpen, GraduationCap, ClipboardList, FileText, Video, Library, Users, Trophy, CreditCard, Network,
+  BookOpen, GraduationCap, ClipboardList, FileText, Video, Library, Users, Trophy, CreditCard, Network, BellRing,
 } from 'lucide-react';
 import { useAppStore, type PageId } from '@/lib/store';
 import { t, getDirection, isRTL } from '@/lib/i18n';
@@ -52,6 +52,7 @@ const navGroups: NavGroup[] = [
     label: 'nav.system',
     items: [
       { key: 'nav.integration', page: 'integration', icon: Network },
+      { key: 'nav.notifications', page: 'notifications', icon: BellRing },
     ],
   },
   {

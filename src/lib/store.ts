@@ -21,6 +21,7 @@ export type PageId =
   | 'interaction'
   // System
   | 'integration'
+  | 'notifications'
   // Personal
   | 'motivation'
   | 'payments'

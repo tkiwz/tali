@@ -21,6 +21,8 @@ import { InteractionPage } from '@/features/interaction/interaction-page';
 import { MotivationPage } from '@/features/motivation/motivation-page';
 import { PaymentsPage } from '@/features/payments/payments-page';
 import { IntegrationPage } from '@/features/integration/integration-page';
+import { NotificationsPage } from '@/features/notifications/notifications-page';
+import { SettingsPage } from '@/features/settings/settings-page';
 import { PrivacyModal } from '@/features/dashboard/privacy-modal';
 import { AppNavbar } from '@/components/layout/app-navbar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
@@ -36,7 +38,7 @@ const pageVariants = {
 const appPages = [
   'dashboard', 'ai-chat', 'schedule', 'analytics',
   'courses-plan', 'grades', 'assignments', 'exams',
-  'lectures', 'library', 'interaction', 'integration', 'motivation', 'payments',
+  'lectures', 'library', 'interaction', 'integration', 'notifications', 'motivation', 'payments', 'settings',
 ] as const;
 
 function AppLayout({ children }: { children: React.ReactNode }) {
@@ -126,8 +128,10 @@ export function AppShell() {
           {currentPage === 'library' && <LibraryPage />}
           {currentPage === 'interaction' && <InteractionPage />}
           {currentPage === 'integration' && <IntegrationPage />}
+          {currentPage === 'notifications' && <NotificationsPage />}
           {currentPage === 'motivation' && <MotivationPage />}
           {currentPage === 'payments' && <PaymentsPage />}
+          {currentPage === 'settings' && <SettingsPage />}
         </AppLayout>
       )}
     </div>
